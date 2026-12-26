@@ -54,7 +54,7 @@ h1{font:400 43px/1.05 'Gveret Levin',cursive;margin-top:4px}
 <form id="form"><div class="win">
   <label for="pw" id="lab">סיסמה</label>
   <input id="pw" type="password" autocomplete="current-password" required aria-describedby="msg">
-  <button id="go">להדליק את האור</button>
+  <button id="go">כניסה למצגת</button>
   <label class="keep" id="keepl"><input type="checkbox" id="keep">לזכור אותי במכשיר הזה</label>
 </div><p id="msg" role="alert"></p><h1 id="h">השולחן של יניב</h1></form>
 <noscript style="color:#fff">כדי להיכנס צריך להפעיל JavaScript בדפדפן.</noscript>
@@ -77,7 +77,7 @@ function show(html){var r=get(K);document.open();document.write(html);document.c
  if(!HOME&&r)addEventListener('pagehide',function(){try{sessionStorage.setItem(K,r)}catch(e){}})}
 // Opened the main lock: either the page itself, or a cube with a second password.
 function arrive(o,animate){
- if(o.lock){inner=o;root.classList.remove('busy');$('h').textContent='לשקופית הזאת יש סיסמה משלה';$('lab').textContent='הסיסמה של השקופית';$('keepl').hidden=true;$('keepl').style.display='none';$('pw').value='';$('go').disabled=false;$('go').textContent='להדליק את האור';$('pw').focus();return}
+ if(o.lock){inner=o;root.classList.remove('busy');$('h').textContent='לשקופית הזאת יש סיסמה משלה';$('lab').textContent='הסיסמה של השקופית';$('keepl').hidden=true;$('keepl').style.display='none';$('pw').value='';$('go').disabled=false;$('go').textContent='כניסה למצגת';$('pw').focus();return}
  if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return show(o.html);
  document.body.classList.add('yes');setTimeout(function(){show(o.html)},620)}
 (async function(){var r=get(K);if(!r){$('pw').focus();return}
@@ -86,10 +86,10 @@ function arrive(o,animate){
  try{arrive(await unseal(await crypto.subtle.importKey('raw',un(r),'AES-GCM',false,['decrypt']),buf))}
  catch(e){drop(K);root.classList.remove('busy');$('pw').focus()}})();
 $('form').addEventListener('submit',async function(e){e.preventDefault();var b=$('go');b.disabled=true;b.textContent='פותח…';$('msg').textContent='';
- var buf;try{buf=await data}catch(x){b.disabled=false;b.textContent='להדליק את האור';$('msg').textContent='התוכן לא נטען. כדאי לבדוק את החיבור ולרענן.';return}
+ var buf;try{buf=await data}catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent='התוכן לא נטען. כדאי לבדוק את החיבור ולרענן.';return}
  try{if(inner){arrive(await unseal(await derive($('pw').value,inner.lock),un(inner.data)),true);return}
   var key=await derive($('pw').value,SALT),o=await unseal(key,buf);await keep(K,key,$('keep').checked);arrive(o,true)}
- catch(x){b.disabled=false;b.textContent='להדליק את האור';$('msg').textContent='הסיסמה לא נכונה. אפשר לנסות שוב.';document.body.classList.remove('no');void document.body.offsetWidth;document.body.classList.add('no');$('pw').select()}});
+ catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent='הסיסמה לא נכונה. אפשר לנסות שוב.';document.body.classList.remove('no');void document.body.offsetWidth;document.body.classList.add('no');$('pw').select()}});
 })();
 </script>
 </body>
