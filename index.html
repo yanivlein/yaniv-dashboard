@@ -42,7 +42,7 @@ h1{font:400 43px/1.05 'Gveret Levin',cursive;margin-top:4px}
 <noscript style="color:#fff">כדי להיכנס צריך להפעיל JavaScript בדפדפן.</noscript>
 <script>
 (function(){
-var SALT='qQY0SYM9CQ6Nex08DC1hgQ==',IT=600000,K='hub-key',$=function(i){return document.getElementById(i)},root=document.documentElement;
+var SALT='qQY0SYM9CQ6Nex08DC1hgQ==',IT=600000,K='hub-key',HOME=true,$=function(i){return document.getElementById(i)},root=document.documentElement;
 var un=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
 var data=fetch('data.bin',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(function(){});
 var inner=null;
@@ -54,7 +54,9 @@ function get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}ca
 function drop(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(e){}}
 async function keep(k,key,long){var r=btoa(String.fromCharCode.apply(null,new Uint8Array(await crypto.subtle.exportKey('raw',key))));
  try{sessionStorage.setItem(k,r);if(long)localStorage.setItem(k,r)}catch(e){}}
-function show(html){document.open();document.write(html);document.close()}
+// A presentation may clear sessionStorage (an embedded game does), so put the key back when leaving or reloading.
+function show(html){var r=get(K);document.open();document.write(html);document.close();
+ if(!HOME&&r)addEventListener('pagehide',function(){try{sessionStorage.setItem(K,r)}catch(e){}})}
 // Opened the main lock: either the page itself, or a cube with a second password.
 function arrive(o,animate){
  if(o.lock){inner=o;root.classList.remove('busy');$('h').textContent='לשקופית הזאת יש סיסמה משלה';$('lab').textContent='הסיסמה של השקופית';$('keepl').hidden=true;$('keepl').style.display='none';$('pw').value='';$('go').disabled=false;$('go').textContent='להדליק את האור';$('pw').focus();return}
