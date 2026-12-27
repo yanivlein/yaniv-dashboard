@@ -60,10 +60,11 @@ h1{font:400 43px/1.05 'Gveret Levin',cursive;margin-top:4px}
 <noscript style="color:#fff">כדי להיכנס צריך להפעיל JavaScript בדפדפן.</noscript>
 <script>
 (function(){
-var SALT='Zsz2eoNIkES70NWwv5x/KQ==',IT=600000,K='hub-family-journey',HOME=false,$=function(i){return document.getElementById(i)},root=document.documentElement;
+var SALT='Zsz2eoNIkES70NWwv5x/KQ==',IT=600000,K='hub-family-journey',HOME=false,NEED=false,LK=K+'-link',link=(/^#k=([\w-]{22})$/.exec(location.hash)||[])[1],$=function(i){return document.getElementById(i)},root=document.documentElement;
 var un=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
 var data=fetch('data.bin',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(function(){});
 var inner=null;
+if(NEED){if(link){try{localStorage.setItem(LK,link)}catch(e){}}else link=get(LK);if(!link)$('msg').textContent='הקישור לא שלם. צריך לפתוח את הקישור המלא, כולל החלק שאחרי הסימן #.'}
 async function derive(pw,s){var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt:un(s),iterations:IT,hash:'SHA-256'},b,{name:'AES-GCM',length:256},true,['decrypt'])}
 async function unseal(key,buf){var u=new Uint8Array(buf),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));
@@ -73,7 +74,7 @@ function drop(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}cat
 async function keep(k,key,long){var r=btoa(String.fromCharCode.apply(null,new Uint8Array(await crypto.subtle.exportKey('raw',key))));
  try{sessionStorage.setItem(k,r);if(long)localStorage.setItem(k,r)}catch(e){}}
 // A presentation may clear sessionStorage (an embedded game does), so put the key back when leaving or reloading.
-function show(html){var r=get(K);document.open();document.write(html);document.close();
+function show(html){var r=get(K);if(NEED&&/^#k=/.test(location.hash))history.replaceState(null,'',location.pathname);document.open();document.write(html);document.close();
  if(!HOME&&r)addEventListener('pagehide',function(){try{sessionStorage.setItem(K,r)}catch(e){}})}
 // Opened the main lock: either the page itself, or a cube with a second password.
 function arrive(o,animate){
@@ -88,8 +89,8 @@ function arrive(o,animate){
 $('form').addEventListener('submit',async function(e){e.preventDefault();var b=$('go');b.disabled=true;b.textContent='פותח…';$('msg').textContent='';
  var buf;try{buf=await data}catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent='התוכן לא נטען. כדאי לבדוק את החיבור ולרענן.';return}
  try{if(inner){arrive(await unseal(await derive($('pw').value,inner.lock),un(inner.data)),true);return}
-  var key=await derive($('pw').value,SALT),o=await unseal(key,buf);await keep(K,key,$('keep').checked);arrive(o,true)}
- catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent='הסיסמה לא נכונה. אפשר לנסות שוב.';document.body.classList.remove('no');void document.body.offsetWidth;document.body.classList.add('no');$('pw').select()}});
+  var key=await derive($('pw').value+(NEED?'\n'+(link||''):''),SALT),o=await unseal(key,buf);await keep(K,key,$('keep').checked);arrive(o,true)}
+ catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent=NEED&&!link?'הקישור לא שלם. צריך לפתוח את הקישור המלא, כולל החלק שאחרי הסימן #.':'הסיסמה לא נכונה. אפשר לנסות שוב.';document.body.classList.remove('no');void document.body.offsetWidth;document.body.classList.add('no');$('pw').select()}});
 })();
 </script>
 </body>

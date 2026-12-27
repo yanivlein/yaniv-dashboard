@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#24383B">
+<title>כוכב קטן | הצגת מקרה</title>
+<meta name="description" content="הצגת מקרה מאת יניב ליין. הכניסה עם סיסמה.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="השולחן של יניב">
+<meta property="og:title" content="כוכב קטן | הצגת מקרה">
+<meta property="og:description" content="הצגת מקרה מאת יניב ליין. הכניסה עם סיסמה.">
+<meta property="og:image" content="https://yanivlein.github.io/yaniv-dashboard/og/little-star.jpg?v=d3009f1e">
+<meta property="og:image:secure_url" content="https://yanivlein.github.io/yaniv-dashboard/og/little-star.jpg?v=d3009f1e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="כוכב קטן | הצגת מקרה">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="כוכב קטן | הצגת מקרה">
+<meta name="twitter:description" content="הצגת מקרה מאת יניב ליין. הכניסה עם סיסמה.">
+<meta name="twitter:image" content="https://yanivlein.github.io/yaniv-dashboard/og/little-star.jpg?v=d3009f1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2324383B'/%3E%3Crect x='4' y='4' width='24' height='24' rx='3' fill='%23fff'/%3E%3Crect x='8' y='8' width='16' height='13' rx='2' fill='%23F6DD7A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Alef:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#24383B}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;color:#1B2B2E;font:17px/1.45 Alef,Arial,sans-serif;overflow:hidden auto}
+.busy body>*{visibility:hidden}
+#form{width:min(400px,100%);background:#fff;border-radius:10px;padding:32px 30px 24px;box-shadow:0 0 90px 10px #CFE9FF55;transition:transform .6s cubic-bezier(.6,0,.2,1),box-shadow .6s;animation:on 1.1s ease-out both}
+.win{border-radius:8px;background:#F4FAFF;box-shadow:inset 0 0 50px #BFE0FA,inset 0 0 0 1px #C9D6DE;padding:30px 24px 22px}
+label{display:block;font-weight:700;margin-bottom:7px}
+input[type=password]{width:100%;height:50px;border:1.5px solid #1B2B2E;border-radius:4px;background:#fff;color:inherit;padding:0 13px;font:18px Alef,Arial,sans-serif;direction:ltr;text-align:left}
+button{width:100%;height:50px;margin-top:10px;border:0;border-radius:4px;background:#1B2B2E;color:#fff;font:700 17px Alef,Arial,sans-serif;cursor:pointer}
+button:hover{background:#35504F}button:disabled{cursor:progress;opacity:.8}
+:focus-visible{outline:3px solid #E0B92F;outline-offset:2px}
+.keep{display:flex;gap:9px;align-items:center;margin:14px 0 0;font-weight:400;font-size:15px;cursor:pointer}.keep input{width:18px;height:18px;accent-color:#1B2B2E}
+#msg{min-height:25px;margin-top:12px;font-weight:700;color:#A3281C}
+h1{font:400 43px/1.05 'Gveret Levin',cursive;margin-top:4px}
+.no #form{animation:no .4s}
+.yes #form{transform:scale(6);box-shadow:0 0 200px 200px #F4FAFF}.yes #form *{visibility:hidden}
+@keyframes on{from{box-shadow:0 0 0 0 #CFE9FF00;filter:brightness(.55)}}
+@keyframes no{25%{transform:translateX(-9px)}60%{transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<form id="form"><div class="win">
+  <label for="pw" id="lab">סיסמה</label>
+  <input id="pw" type="password" autocomplete="current-password" required aria-describedby="msg">
+  <button id="go">כניסה למצגת</button>
+  <label class="keep" id="keepl"><input type="checkbox" id="keep">לזכור אותי במכשיר הזה</label>
+</div><p id="msg" role="alert"></p><h1 id="h">כוכב קטן</h1></form>
+<noscript style="color:#fff">כדי להיכנס צריך להפעיל JavaScript בדפדפן.</noscript>
+<script>
+(function(){
+var SALT='TbyguOsJKrDvAFMjxBCmIg==',IT=600000,K='hub-little-star',HOME=false,NEED=true,LK=K+'-link',link=(/^#k=([\w-]{22})$/.exec(location.hash)||[])[1],$=function(i){return document.getElementById(i)},root=document.documentElement;
+var un=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+var data=fetch('data.bin',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()});data.catch(function(){});
+var inner=null;
+if(NEED){if(link){try{localStorage.setItem(LK,link)}catch(e){}}else link=get(LK);if(!link)$('msg').textContent='הקישור לא שלם. צריך לפתוח את הקישור המלא, כולל החלק שאחרי הסימן #.'}
+async function derive(pw,s){var b=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:un(s),iterations:IT,hash:'SHA-256'},b,{name:'AES-GCM',length:256},true,['decrypt'])}
+async function unseal(key,buf){var u=new Uint8Array(buf),p=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12));
+ return JSON.parse(await new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+function get(k){try{return sessionStorage.getItem(k)||localStorage.getItem(k)}catch(e){return null}}
+function drop(k){try{sessionStorage.removeItem(k);localStorage.removeItem(k)}catch(e){}}
+async function keep(k,key,long){var r=btoa(String.fromCharCode.apply(null,new Uint8Array(await crypto.subtle.exportKey('raw',key))));
+ try{sessionStorage.setItem(k,r);if(long)localStorage.setItem(k,r)}catch(e){}}
+// A presentation may clear sessionStorage (an embedded game does), so put the key back when leaving or reloading.
+function show(html){var r=get(K);if(NEED&&/^#k=/.test(location.hash))history.replaceState(null,'',location.pathname);document.open();document.write(html);document.close();
+ if(!HOME&&r)addEventListener('pagehide',function(){try{sessionStorage.setItem(K,r)}catch(e){}})}
+// Opened the main lock: either the page itself, or a cube with a second password.
+function arrive(o,animate){
+ if(o.lock){inner=o;root.classList.remove('busy');$('h').textContent='לשקופית הזאת יש סיסמה משלה';$('lab').textContent='הסיסמה של השקופית';$('keepl').hidden=true;$('keepl').style.display='none';$('pw').value='';$('go').disabled=false;$('go').textContent='כניסה למצגת';$('pw').focus();return}
+ if(!animate||matchMedia('(prefers-reduced-motion: reduce)').matches)return show(o.html);
+ document.body.classList.add('yes');setTimeout(function(){show(o.html)},620)}
+(async function(){var r=get(K);if(!r){$('pw').focus();return}
+ root.classList.add('busy');
+ var buf;try{buf=await data}catch(e){root.classList.remove('busy');$('msg').textContent='התוכן לא נטען. כדאי לבדוק את החיבור ולרענן.';return}
+ try{arrive(await unseal(await crypto.subtle.importKey('raw',un(r),'AES-GCM',false,['decrypt']),buf))}
+ catch(e){drop(K);root.classList.remove('busy');$('pw').focus()}})();
+$('form').addEventListener('submit',async function(e){e.preventDefault();var b=$('go');b.disabled=true;b.textContent='פותח…';$('msg').textContent='';
+ var buf;try{buf=await data}catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent='התוכן לא נטען. כדאי לבדוק את החיבור ולרענן.';return}
+ try{if(inner){arrive(await unseal(await derive($('pw').value,inner.lock),un(inner.data)),true);return}
+  var key=await derive($('pw').value+(NEED?'\n'+(link||''):''),SALT),o=await unseal(key,buf);await keep(K,key,$('keep').checked);arrive(o,true)}
+ catch(x){b.disabled=false;b.textContent='כניסה למצגת';$('msg').textContent=NEED&&!link?'הקישור לא שלם. צריך לפתוח את הקישור המלא, כולל החלק שאחרי הסימן #.':'הסיסמה לא נכונה. אפשר לנסות שוב.';document.body.classList.remove('no');void document.body.offsetWidth;document.body.classList.add('no');$('pw').select()}});
+})();
+</script>
+</body>
+</html>
